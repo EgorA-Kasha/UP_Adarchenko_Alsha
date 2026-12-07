@@ -101,15 +101,16 @@ namespace UP_Adarchenko_Alsha.pages
         private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new LoginPage());
         private void OrdersButton_Click(object sender, RoutedEventArgs e) => MessageBox.Show("Заказы в разработке (Модуль 4).", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
 
-        private void AddButton_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Добавление товаров в разработке (Модуль 3).", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
+        private void AddButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new ProductEditPage(null, _currentUser));
 
         private void ProductsList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (_currentUser == null || _currentUser.RoleId != 1) return;
-            MessageBox.Show("Редактирование товаров в разработке (Модуль 3).", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+            var selectedProduct = ProductsList.SelectedItem as Product;
+            if (selectedProduct != null)
+            {
+                NavigationService.Navigate(new ProductEditPage(selectedProduct, _currentUser));
+            }
         }
     }
 }
