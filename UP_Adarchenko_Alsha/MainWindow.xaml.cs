@@ -23,6 +23,7 @@ namespace UP_Adarchenko_Alsha
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigate(new pages.LoginPage());
         }
     }
 }
