@@ -8,7 +8,21 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="Редактирование заказа">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer>
+        <StackPanel Margin="20" Width="400">
+            <TextBlock Text="Артикул заказа"/>
+            <TextBox x:Name="ArticleBox"/>
+            <TextBlock Text="Статус заказа"/>
+            <ComboBox x:Name="StatusCombo" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+            <TextBlock Text="Адрес пункта выдачи заказа"/>
+            <ComboBox x:Name="AddressCombo" DisplayMemberPath="Address" SelectedValuePath="Id"/>
+            <TextBlock Text="Дата заказа"/>
+            <DatePicker x:Name="OrderDatePicker"/>
+            <TextBlock Text="Дата выдачи заказа"/>
+            <DatePicker x:Name="DelieveryDatePicker"/>
+            <Button Content="Сохранить" Click="SaveButton_Click"/>
+            <Button Content="Удалить" Click="DeleteButton_Click"/>
+            <Button Content="Назад" Click="BackButton_Click"/>
+        </StackPanel>
+    </ScrollViewer>
 </Page>
