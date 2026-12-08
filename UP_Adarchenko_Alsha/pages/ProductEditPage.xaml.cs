@@ -78,7 +78,7 @@ namespace UP_Adarchenko_Alsha.pages
                 originalImg.CacheOption = BitmapCacheOption.OnLoad;
                 originalImg.EndInit();
 
-                _newImagePath = Guid.NewGuid().ToString() + Path.GetExtension(dialog.FileName);
+                _newImagePath = Path.GetFileName(dialog.FileName);
                 string destPath = Path.Combine(Environment.CurrentDirectory, "images", _newImagePath);
 
                 string directoryPath = Path.GetDirectoryName(destPath);
@@ -110,7 +110,10 @@ namespace UP_Adarchenko_Alsha.pages
                 }
                 else
                 {
-                    File.Copy(dialog.FileName, destPath, true);
+                    if (Path.GetFullPath(dialog.FileName) != Path.GetFullPath(destPath))
+                    {
+                        File.Copy(dialog.FileName, destPath, true);
+                    }
                 }
 
                 BitmapImage displayImg = new BitmapImage();
@@ -161,33 +164,6 @@ namespace UP_Adarchenko_Alsha.pages
                 _product.IsDeleted = false;
                 _product.Image = _newImagePath;
                 App.db.Product.Add(_product);
-
-                App.db.SaveChanges();
-
-                if (!string.IsNullOrWhiteSpace(_newImagePath))
-                {
-                    ProductImage.Source = null;
-                    GC.Collect();
-                    GC.WaitForPendingFinalizers();
-
-                    string ext = Path.GetExtension(_newImagePath);
-                    string newFileName = _product.Id.ToString() + ext;
-                    string oldPath = Path.Combine(Environment.CurrentDirectory, "images", _newImagePath);
-                    string newPath = Path.Combine(Environment.CurrentDirectory, "images", newFileName);
-
-                    if (File.Exists(oldPath))
-                    {
-                        if (File.Exists(newPath))
-                            File.Delete(newPath);
-
-                        File.Copy(oldPath, newPath, true);
-
-                        try { File.Delete(oldPath); } catch { }
-
-                        _product.Image = newFileName;
-                    }
-                }
-                App.db.SaveChanges();
             }
             else
             {
@@ -200,10 +176,9 @@ namespace UP_Adarchenko_Alsha.pages
                     }
                 }
                 _product.Image = _newImagePath;
-
-                App.db.SaveChanges();
             }
 
+            App.db.SaveChanges();
             NavigationService.GoBack();
         }
 
