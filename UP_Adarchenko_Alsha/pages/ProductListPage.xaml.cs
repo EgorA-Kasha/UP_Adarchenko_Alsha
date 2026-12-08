@@ -31,17 +31,6 @@ namespace UP_Adarchenko_Alsha.pages
             if (user != null)
             {
                 UserNameText.Text = user.FullName;
-                if (user.RoleId == 1 || user.RoleId == 2)
-                {
-                    FilterPanel.Visibility = Visibility.Visible;
-                    
-
-                    var suppliers = App.db.Supplier.ToList();
-                    suppliers.Insert(0, new Supplier { Id = -1, Name = "Все поставщики" });
-                    FilterCombo.ItemsSource = suppliers;
-                    FilterCombo.DisplayMemberPath = "Name";
-                    FilterCombo.SelectedIndex = 0;
-                }
             }
             else
             {
@@ -54,46 +43,9 @@ namespace UP_Adarchenko_Alsha.pages
         private void LoadData()
         {
             _allProducts = App.db.Product.Where(p => p.IsDeleted == false || p.IsDeleted == null).ToList();
-            ApplyFilters();
-        }
-
-        private void ApplyFilters()
-        {
-            if (FilterCombo == null || SearchBox == null || SortCombo == null || _allProducts == null)
-                return;
-
             var query = _allProducts.AsEnumerable();
-
-            if (FilterCombo.SelectedItem is Supplier selectedSupplier && selectedSupplier.Id != -1)
-            {
-                query = query.Where(p => p.SupplierId == selectedSupplier.Id);
-            }
-
-            if (!string.IsNullOrWhiteSpace(SearchBox.Text))
-            {
-                string search = SearchBox.Text.ToLower();
-                query = query.Where(p =>
-                    (p.Name != null && p.Name.ToLower().Contains(search)) ||
-                    (p.Description != null && p.Description.ToLower().Contains(search)) ||
-                    (p.Category != null && p.Category.Name.ToLower().Contains(search)) ||
-                    (p.Manufacturer != null && p.Manufacturer.Name.ToLower().Contains(search)) ||
-                    (p.Supplier != null && p.Supplier.Name.ToLower().Contains(search))
-                );
-            }
-
-            switch (SortCombo.SelectedIndex)
-            {
-                case 1: query = query.OrderBy(p => p.InStock); break;
-                case 2: query = query.OrderByDescending(p => p.InStock); break;
-            }
-
             ProductsList.ItemsSource = query.ToList();
         }
-
-        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e) => ApplyFilters();
-        private void SortCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
-        private void FilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
-
         private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new LoginPage());
     }
 }

@@ -27,16 +27,6 @@
             <TextBlock x:Name="UserNameText" VerticalAlignment="Center" Margin="10" Grid.Column="2"/>
         </Grid>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="5" x:Name="FilterPanel" Visibility="Collapsed">
-            <TextBox x:Name="SearchBox" Width="200" TextChanged="SearchBox_TextChanged"/>
-            <ComboBox x:Name="SortCombo" Width="200" SelectionChanged="SortCombo_SelectionChanged">
-                <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
-                <ComboBoxItem Content="По возрастанию количества"/>
-                <ComboBoxItem Content="По убыванию количества"/>
-            </ComboBox>
-            <ComboBox x:Name="FilterCombo" Width="200" SelectionChanged="FilterCombo_SelectionChanged"/>
-        </StackPanel>
-
         <ListBox x:Name="ProductsList" Grid.Row="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
             <ListBox.ItemTemplate>
                 <DataTemplate>
