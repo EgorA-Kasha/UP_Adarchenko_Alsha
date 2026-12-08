@@ -169,6 +169,7 @@
     </EmbeddedResource>
     <None Include="docs\АдарченкоERДиаграмма.pdf" />
     <None Include="docs\АдарченкоДиаграмма.pdf" />
+    <None Include="docs\УПАдарченкоСкриншотыКорректнойРаботыСистемы.docx" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
