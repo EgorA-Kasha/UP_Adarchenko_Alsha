@@ -34,17 +34,13 @@ namespace UP_Adarchenko_Alsha.pages
                 if (user.RoleId == 1 || user.RoleId == 2)
                 {
                     FilterPanel.Visibility = Visibility.Visible;
-                    OrdersButton.Visibility = Visibility.Visible;
+                    
 
                     var suppliers = App.db.Supplier.ToList();
                     suppliers.Insert(0, new Supplier { Id = -1, Name = "Все поставщики" });
                     FilterCombo.ItemsSource = suppliers;
                     FilterCombo.DisplayMemberPath = "Name";
                     FilterCombo.SelectedIndex = 0;
-                }
-                if (user.RoleId == 1)
-                {
-                    AddButton.Visibility = Visibility.Visible;
                 }
             }
             else
@@ -99,17 +95,5 @@ namespace UP_Adarchenko_Alsha.pages
         private void FilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
 
         private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new LoginPage());
-        private void OrdersButton_Click(object sender, RoutedEventArgs e) => MessageBox.Show("Заказы в разработке (Модуль 4).", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
-
-        private void AddButton_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Добавление товаров в разработке (Модуль 3).", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-
-        private void ProductsList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            if (_currentUser == null || _currentUser.RoleId != 1) return;
-            MessageBox.Show("Редактирование товаров в разработке (Модуль 3).", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
     }
 }

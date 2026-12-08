@@ -25,8 +25,6 @@
             <Button Content="Назад" Click="BackButton_Click" Grid.Column="0"/>
             <TextBlock Text="Обувь" FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="1"/>
             <TextBlock x:Name="UserNameText" VerticalAlignment="Center" Margin="10" Grid.Column="2"/>
-            <Button x:Name="OrdersButton" Content="Заказы" Click="OrdersButton_Click" Grid.Column="3" Visibility="Collapsed"/>
-            <Button x:Name="AddButton" Content="Добавить товар" Click="AddButton_Click" Grid.Column="4" Visibility="Collapsed"/>
         </Grid>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="5" x:Name="FilterPanel" Visibility="Collapsed">
@@ -39,7 +37,7 @@
             <ComboBox x:Name="FilterCombo" Width="200" SelectionChanged="FilterCombo_SelectionChanged"/>
         </StackPanel>
 
-        <ListBox x:Name="ProductsList" Grid.Row="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" MouseDoubleClick="ProductsList_MouseDoubleClick">
+        <ListBox x:Name="ProductsList" Grid.Row="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="5">
