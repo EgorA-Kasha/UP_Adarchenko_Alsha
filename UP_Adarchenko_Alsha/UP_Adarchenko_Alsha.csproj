@@ -107,9 +107,6 @@
     <Compile Include="Supplier.cs">
       <DependentUpon>ShoesModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>ShoesModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="User.cs">
       <DependentUpon>ShoesModel.tt</DependentUpon>
     </Compile>
@@ -167,8 +164,6 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="docs\АдарченкоERДиаграмма.pdf" />
-    <None Include="docs\АдарченкоДиаграмма.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -189,8 +184,8 @@
     <Content Include="db\DemoShoes.sql" />
     <Content Include="ShoesModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>ShoesModel.edmx</DependentUpon>
       <LastGenOutput>ShoesModel.Context.cs</LastGenOutput>
+      <DependentUpon>ShoesModel.edmx</DependentUpon>
     </Content>
     <Content Include="ShoesModel.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
