@@ -71,6 +71,12 @@
     <Compile Include="Order.cs">
       <DependentUpon>ShoesModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="pages\OrderEditPage.xaml.cs">
+      <DependentUpon>OrderEditPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\OrderListPage.xaml.cs">
+      <DependentUpon>OrderListPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="pages\ProductEditPage.xaml.cs">
       <DependentUpon>ProductEditPage.xaml</DependentUpon>
     </Compile>
@@ -130,6 +136,14 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="pages\LoginPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\OrderEditPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\OrderListPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
