@@ -1,4 +1,4 @@
-﻿// Создание кода T4 для модели "C:\Users\Егор\source\repos\UP_Adarchenko_Alsha\UP_Adarchenko_Alsha\ShoesModel.edmx" включено. 
+﻿// Создание кода T4 для модели "C:\Users\234824\source\repos\EgorA-Kasha\UP_Adarchenko_Alsha\UP_Adarchenko_Alsha\ShoesModel.edmx" включено. 
 // Чтобы включить формирование кода прежних версий, измените значение свойства "Стратегия создания кода" конструктора
 // на "Legacy ObjectContext". Это свойство доступно в окне "Свойства", если модель
 // открыта в конструкторе.
