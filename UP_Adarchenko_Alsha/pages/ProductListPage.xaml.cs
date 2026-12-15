@@ -99,17 +99,36 @@ namespace UP_Adarchenko_Alsha.pages
         private void FilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
 
         private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new LoginPage());
-        private void OrdersButton_Click(object sender, RoutedEventArgs e) => MessageBox.Show("Заказы в разработке (Модуль 4).", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+        private void OrdersButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new OrderListPage(_currentUser));
 
-        private void AddButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new ProductEditPage(null, _currentUser));
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (Application.Current.Windows.OfType<ProductEditWindow>().Any() || Application.Current.Windows.OfType<OrderEditWindow>().Any())
+            {
+                MessageBox.Show("Окно редактирования уже открыто", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            var window = new ProductEditWindow(null, _currentUser);
+            window.Closed += (s, args) => LoadData();
+            window.Show();
+        }
 
         private void ProductsList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (_currentUser == null || _currentUser.RoleId != 1) return;
+
+            if (Application.Current.Windows.OfType<ProductEditWindow>().Any() || Application.Current.Windows.OfType<OrderEditWindow>().Any())
+            {
+                MessageBox.Show("Окно редактирования уже открыто", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             var selectedProduct = ProductsList.SelectedItem as Product;
             if (selectedProduct != null)
             {
-                NavigationService.Navigate(new ProductEditPage(selectedProduct, _currentUser));
+                var window = new ProductEditWindow(selectedProduct, _currentUser);
+                window.Closed += (s, args) => LoadData();
+                window.Show();
             }
         }
     }

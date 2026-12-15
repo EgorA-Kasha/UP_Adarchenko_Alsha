@@ -1,7 +1,6 @@
 ﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -18,26 +17,16 @@ using System.Windows.Navigation;
 namespace UP_Adarchenko_Alsha.pages
 {
     /// <summary>
-    /// Логика взаимодействия для ProductEditPage.xaml
+    /// Логика взаимодействия для ProductEditWindow.xaml
     /// </summary>
-    public partial class ProductEditPage : Page
+    public partial class ProductEditWindow : Window
     {
         private Product _product;
         private string _newImagePath;
-        private static bool _isOpen = false;
 
-        public ProductEditPage(Product product, User user)
+        public ProductEditWindow(Product product, User user)
         {
             InitializeComponent();
-
-            if (_isOpen)
-            {
-                MessageBox.Show("Окно редактирования уже открыто", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
-                NavigationService.GoBack();
-                return;
-            }
-            _isOpen = true;
-            Unloaded += (s, e) => _isOpen = false;
 
             CategoryCombo.ItemsSource = App.db.Category.ToList();
             ManufacturerCombo.ItemsSource = App.db.Manufacturer.ToList();
@@ -46,6 +35,7 @@ namespace UP_Adarchenko_Alsha.pages
             if (product != null)
             {
                 _product = product;
+                ArticleBox.Text = _product.Article;
                 NameBox.Text = _product.Name;
                 DescriptionBox.Text = _product.Description;
                 CategoryCombo.SelectedValue = _product.CategoryId;
@@ -53,8 +43,9 @@ namespace UP_Adarchenko_Alsha.pages
                 SupplierCombo.SelectedValue = _product.SupplierId;
                 PriceBox.Text = _product.Price.ToString();
                 UnitBox.Text = _product.MeasurementUnit;
-                AmountBox.Text = _product.InStock.ToString();
+                StockBox.Text = _product.InStock.ToString();
                 DiscountBox.Text = _product.Discount.ToString();
+
                 ProductImage.Source = _product.ImagePath;
                 _newImagePath = _product.Image;
             }
@@ -127,21 +118,28 @@ namespace UP_Adarchenko_Alsha.pages
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(NameBox.Text) || CategoryCombo.SelectedItem == null)
+            if (string.IsNullOrWhiteSpace(NameBox.Text) ||
+                string.IsNullOrWhiteSpace(UnitBox.Text) ||
+                CategoryCombo.SelectedItem == null ||
+                ManufacturerCombo.SelectedItem == null ||
+                SupplierCombo.SelectedItem == null)
             {
-                MessageBox.Show("Заполните обязательные поля (Наименование, Категория)", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Заполните все обязательные поля (Наименование, Ед. изм., Категория, Производитель, Поставщик)", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+
             if (!decimal.TryParse(PriceBox.Text, out decimal price) || price < 0)
             {
                 MessageBox.Show("Некорректная цена. Значение должно быть неотрицательным числом", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            if (!int.TryParse(AmountBox.Text, out int amount) || amount < 0)
+
+            if (!int.TryParse(StockBox.Text, out int amount) || amount < 0)
             {
                 MessageBox.Show("Некорректное количество. Значение должно быть неотрицательным целым числом", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+
             if (!int.TryParse(DiscountBox.Text, out int discount) || discount < 0)
             {
                 MessageBox.Show("Некорректная скидка. Значение должно быть неотрицательным целым числом", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -160,9 +158,11 @@ namespace UP_Adarchenko_Alsha.pages
 
             if (_product.Id == 0)
             {
-                _product.Article = "ART" + Guid.NewGuid().ToString().Substring(0, 5).ToUpper();
+                _product.Id = App.db.Product.Any() ? App.db.Product.Max(p => p.Id) + 1 : 1;
+                _product.Article = "";
                 _product.IsDeleted = false;
                 _product.Image = _newImagePath;
+
                 App.db.Product.Add(_product);
             }
             else
@@ -175,11 +175,41 @@ namespace UP_Adarchenko_Alsha.pages
                         try { File.Delete(oldPath); } catch { }
                     }
                 }
-                _product.Image = _newImagePath;
+
+                if (!string.IsNullOrWhiteSpace(_newImagePath) && _newImagePath != _product.Image)
+                {
+                    string ext = Path.GetExtension(_newImagePath);
+                    string newFileName = _product.Id.ToString() + "_" + Guid.NewGuid().ToString().Substring(0, 4) + ext;
+                    string tempPath = Path.Combine(Environment.CurrentDirectory, "images", _newImagePath);
+                    string newPath = Path.Combine(Environment.CurrentDirectory, "images", newFileName);
+
+                    if (File.Exists(tempPath))
+                    {
+                        if (File.Exists(newPath))
+                            File.Delete(newPath);
+                        File.Move(tempPath, newPath);
+                    }
+                    _product.Image = newFileName;
+                }
+
+                var existingProduct = App.db.Product.Find(_product.Id);
+                if (existingProduct != null)
+                {
+                    existingProduct.Name = _product.Name;
+                    existingProduct.Description = _product.Description;
+                    existingProduct.CategoryId = _product.CategoryId;
+                    existingProduct.ManufacturerId = _product.ManufacturerId;
+                    existingProduct.SupplierId = _product.SupplierId;
+                    existingProduct.Price = _product.Price;
+                    existingProduct.MeasurementUnit = _product.MeasurementUnit;
+                    existingProduct.InStock = _product.InStock;
+                    existingProduct.Discount = _product.Discount;
+                    existingProduct.Image = _product.Image;
+                }
             }
 
             App.db.SaveChanges();
-            NavigationService.GoBack();
+            Close();
         }
 
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
@@ -188,18 +218,31 @@ namespace UP_Adarchenko_Alsha.pages
 
             if (App.db.ProductOrder.Any(op => op.ProductId == _product.Id))
             {
-                MessageBox.Show("Невозможно удалить товар", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Невозможно удалить товар, так как он присутствует в заказе", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             if (MessageBox.Show("Вы уверены, что хотите удалить товар?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
-                _product.IsDeleted = true;
+                if (!string.IsNullOrWhiteSpace(_product.Image))
+                {
+                    string path = Path.Combine(Environment.CurrentDirectory, "images", _product.Image);
+                    if (File.Exists(path))
+                    {
+                        try { File.Delete(path); } catch { }
+                    }
+                }
+
+                var existingProduct = App.db.Product.Find(_product.Id);
+                if (existingProduct != null)
+                {
+                    existingProduct.IsDeleted = true;
+                }
                 App.db.SaveChanges();
-                NavigationService.GoBack();
+                Close();
             }
         }
 
-        private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.GoBack();
+        private void BackButton_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

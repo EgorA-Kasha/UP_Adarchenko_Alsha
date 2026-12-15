@@ -11,18 +11,18 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace UP_Adarchenko_Alsha.pages
 {
     /// <summary>
-    /// Логика взаимодействия для OrderEditPage.xaml
+    /// Логика взаимодействия для OrderEditWindow.xaml
     /// </summary>
-    public partial class OrderEditPage : Page
+    public partial class OrderEditWindow : Window
     {
         private Order _order;
         private User _currentUser;
-        public OrderEditPage(Order order, User user)
+
+        public OrderEditWindow(Order order, User user)
         {
             InitializeComponent();
             _currentUser = user;
@@ -37,7 +37,7 @@ namespace UP_Adarchenko_Alsha.pages
                 StatusCombo.SelectedValue = _order.StatusId;
                 AddressCombo.SelectedValue = _order.PickUpPointId;
                 OrderDatePicker.SelectedDate = _order.OrderDate;
-                DelieveryDatePicker.SelectedDate = _order.ReceivingDate;
+                DeliveryDatePicker.SelectedDate = _order.ReceivingDate;
             }
             else
             {
@@ -47,42 +47,59 @@ namespace UP_Adarchenko_Alsha.pages
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(ArticleBox.Text) || StatusCombo.SelectedItem == null || AddressCombo.SelectedItem == null)
+            if (StatusCombo.SelectedItem == null || AddressCombo.SelectedItem == null)
             {
                 MessageBox.Show("Заполните все обязательные поля", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            _order.Article = ArticleBox.Text;
             _order.StatusId = (int)StatusCombo.SelectedValue;
             _order.PickUpPointId = (int)AddressCombo.SelectedValue;
             _order.OrderDate = OrderDatePicker.SelectedDate;
-            _order.ReceivingDate = DelieveryDatePicker.SelectedDate;
+            _order.ReceivingDate = DeliveryDatePicker.SelectedDate;
+            _order.Article = ArticleBox.Text;
 
             if (_order.Id == 0)
             {
+                _order.Id = App.db.Order.Any() ? App.db.Order.Max(o => o.Id) + 1 : 1;
                 _order.UserId = _currentUser.Id;
-                _order.Code = new Random().Next(100, 900);
+                _order.Code = new Random().Next(100, 999);
                 _order.IsDeleted = false;
                 App.db.Order.Add(_order);
             }
+            else
+            {
+                var existingOrder = App.db.Order.Find(_order.Id);
+                if (existingOrder != null)
+                {
+                    existingOrder.StatusId = _order.StatusId;
+                    existingOrder.PickUpPointId = _order.PickUpPointId;
+                    existingOrder.OrderDate = _order.OrderDate;
+                    existingOrder.ReceivingDate = _order.ReceivingDate;
+                }
+            }
 
             App.db.SaveChanges();
-            NavigationService.GoBack();
+            Close();
         }
 
-        private void DeleteButton_Click(Object sender, RoutedEventArgs e)
+        private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
             if (_order.Id == 0) return;
 
             if (MessageBox.Show("Вы уверены, что хотите удалить заказ?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
-                _order.IsDeleted = true;
+                var existingOrder = App.db.Order.Find(_order.Id);
+                if (existingOrder != null)
+                {
+                    existingOrder.IsDeleted = true;
+                }
                 App.db.SaveChanges();
-                NavigationService.GoBack();
+                Close();
             }
         }
 
-        private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.GoBack();
+        private void BackButton_Click(object sender, RoutedEventArgs e) => Close();
     }
 }
+

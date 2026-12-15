@@ -41,17 +41,35 @@ namespace UP_Adarchenko_Alsha.pages
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.GoBack();
-        private void AddButton_Click(Object sender, RoutedEventArgs e) => NavigationService.Navigate(new pages.OrderEditPage(null, _currentUser));
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (Application.Current.Windows.OfType<ProductEditWindow>().Any() || Application.Current.Windows.OfType<OrderEditWindow>().Any())
+            {
+                MessageBox.Show("Окно редактирования уже открыто", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            var window = new OrderEditWindow(null, _currentUser);
+            window.Closed += (s, args) => LoadData();
+            window.Show();
+        }
+
         private void OrdersList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (_currentUser.RoleId != 1) return;
 
+            if (Application.Current.Windows.OfType<ProductEditWindow>().Any() || Application.Current.Windows.OfType<OrderEditWindow>().Any())
+            {
+                MessageBox.Show("Окно редактирования уже открыто", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             var selectedOrder = OrdersList.SelectedItem as Order;
             if (selectedOrder != null)
             {
-                NavigationService.Navigate(new pages.OrderEditPage(selectedOrder, _currentUser));
+                var window = new OrderEditWindow(selectedOrder, _currentUser);
+                window.Closed += (s, args) => LoadData();
+                window.Show();
             }
         }
-
     }
 }

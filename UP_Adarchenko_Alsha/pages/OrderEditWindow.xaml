@@ -1,0 +1,26 @@
+﻿<Window x:Class="UP_Adarchenko_Alsha.pages.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UP_Adarchenko_Alsha.pages"
+        mc:Ignorable="d"
+        Title="Редактирование заказа" Height="500" Width="800">
+    <ScrollViewer>
+        <StackPanel Margin="20" Width="350">
+            <TextBlock Text="Артикул заказа"/>
+            <TextBox x:Name="ArticleBox"/>
+            <TextBlock Text="Статус заказа"/>
+            <ComboBox x:Name="StatusCombo" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+            <TextBlock Text="Адрес пункта выдачи"/>
+            <ComboBox x:Name="AddressCombo" DisplayMemberPath="Address" SelectedValuePath="Id"/>
+            <TextBlock Text="Дата заказа"/>
+            <DatePicker x:Name="OrderDatePicker"/>
+            <TextBlock Text="Дата доставки"/>
+            <DatePicker x:Name="DeliveryDatePicker"/>
+            <Button Content="Сохранить" Click="SaveButton_Click"/>
+            <Button Content="Удалить" Click="DeleteButton_Click"/>
+            <Button Content="Назад" Click="BackButton_Click"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
