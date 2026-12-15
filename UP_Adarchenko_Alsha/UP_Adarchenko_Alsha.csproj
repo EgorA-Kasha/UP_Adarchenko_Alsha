@@ -71,8 +71,8 @@
     <Compile Include="Order.cs">
       <DependentUpon>ShoesModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="pages\ProductEditPage.xaml.cs">
-      <DependentUpon>ProductEditPage.xaml</DependentUpon>
+    <Compile Include="pages\ProductEditWindow.xaml.cs">
+      <DependentUpon>ProductEditWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="PickupPoint.cs">
       <DependentUpon>ShoesModel.tt</DependentUpon>
@@ -133,7 +133,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="pages\ProductEditPage.xaml">
+    <Page Include="pages\ProductEditWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

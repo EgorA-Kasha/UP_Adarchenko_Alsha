@@ -25,7 +25,6 @@
             <Button Content="Назад" Click="BackButton_Click" Grid.Column="0"/>
             <TextBlock Text="Обувь" FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="1"/>
             <TextBlock x:Name="UserNameText" VerticalAlignment="Center" Margin="10" Grid.Column="2"/>
-            <Button x:Name="OrdersButton" Content="Заказы" Click="OrdersButton_Click" Grid.Column="3" Visibility="Collapsed"/>
             <Button x:Name="AddButton" Content="Добавить товар" Click="AddButton_Click" Grid.Column="4" Visibility="Collapsed"/>
         </Grid>
 
