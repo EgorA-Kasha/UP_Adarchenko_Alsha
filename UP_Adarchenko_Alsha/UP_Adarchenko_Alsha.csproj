@@ -114,9 +114,6 @@
     <Compile Include="Supplier.cs">
       <DependentUpon>ShoesModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>ShoesModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="User.cs">
       <DependentUpon>ShoesModel.tt</DependentUpon>
     </Compile>

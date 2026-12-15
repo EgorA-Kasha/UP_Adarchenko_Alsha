@@ -21,8 +21,8 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{7542049e-fc44-4bcd-b7b2-ab58f381b917}</ProjectGuid>
-    <RootNamespace>Service</RootNamespace>
+    <ProjectGuid>{408559e9-0292-45a9-aa78-487fe882c3ba}</ProjectGuid>
+    <RootNamespace>DemoService</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -123,7 +123,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Service.cpp" />
+    <ClCompile Include="DemoService.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -6,7 +6,7 @@
 
 using namespace std;
 
-const wchar_t* LOG_PATH = L"C:\\Users\\234824\\source\\repos\\ServiceFile.log";
+const wchar_t* LOG_PATH = L"C:\\Users\\Егор\\source\\repos\\UP_Adarchenko_Alsha\\ServiceFile.log"; // C:\\Users\\234824\\source\\repos\\UP_Adarchenko_Alsha\\ServiceFile.log // Для колледжа
 const wchar_t* TARGET_PROCESS = L"notepad.exe";
 
 SERVICE_STATUS g_ServiceStatus = {};
