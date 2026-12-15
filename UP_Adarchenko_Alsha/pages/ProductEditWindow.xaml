@@ -12,7 +12,7 @@
             <Image x:Name="ProductImage" Width="300" Height="200" Margin="10" Stretch="Uniform"/>
             <Button Content="Загрузить фото" Click="LoadImage_Click"/>
             <TextBlock Text="Артикул"/>
-            <TextBlock x:Name="ArticleBox"/>
+            <TextBox x:Name="ArticleBox"/>
             <TextBlock Text="Наименование товара"/>
             <TextBox x:Name="NameBox"/>
             <TextBlock Text="Категория товара"/>

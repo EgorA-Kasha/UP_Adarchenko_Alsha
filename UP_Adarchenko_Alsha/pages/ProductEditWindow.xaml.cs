@@ -159,7 +159,7 @@ namespace UP_Adarchenko_Alsha.pages
             if (_product.Id == 0)
             {
                 _product.Id = App.db.Product.Any() ? App.db.Product.Max(p => p.Id) + 1 : 1;
-                _product.Article = "";
+                _product.Article = ArticleBox.Text;
                 _product.IsDeleted = false;
                 _product.Image = _newImagePath;
 
