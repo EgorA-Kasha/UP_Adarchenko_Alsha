@@ -28,9 +28,9 @@ namespace UP_Adarchenko_Alsha.pages
         {
             InitializeComponent();
 
-            CategoryCombo.ItemsSource = App.db.Category.ToList();
-            ManufacturerCombo.ItemsSource = App.db.Manufacturer.ToList();
-            SupplierCombo.ItemsSource = App.db.Supplier.ToList();
+            CategoryCombo.ItemsSource = Core.db.Category.ToList();
+            ManufacturerCombo.ItemsSource = Core.db.Manufacturer.ToList();
+            SupplierCombo.ItemsSource = Core.db.Supplier.ToList();
 
             if (product != null)
             {
@@ -158,12 +158,12 @@ namespace UP_Adarchenko_Alsha.pages
 
             if (_product.Id == 0)
             {
-                _product.Id = App.db.Product.Any() ? App.db.Product.Max(p => p.Id) + 1 : 1;
+                _product.Id = Core.db.Product.Any() ? Core.db.Product.Max(p => p.Id) + 1 : 1;
                 _product.Article = ArticleBox.Text;
                 _product.IsDeleted = false;
                 _product.Image = _newImagePath;
 
-                App.db.Product.Add(_product);
+                Core.db.Product.Add(_product);
             }
             else
             {
@@ -192,7 +192,7 @@ namespace UP_Adarchenko_Alsha.pages
                     _product.Image = newFileName;
                 }
 
-                var existingProduct = App.db.Product.Find(_product.Id);
+                var existingProduct = Core.db.Product.Find(_product.Id);
                 if (existingProduct != null)
                 {
                     existingProduct.Name = _product.Name;
@@ -208,7 +208,7 @@ namespace UP_Adarchenko_Alsha.pages
                 }
             }
 
-            App.db.SaveChanges();
+            Core.db.SaveChanges();
             Close();
         }
 
@@ -216,7 +216,7 @@ namespace UP_Adarchenko_Alsha.pages
         {
             if (_product.Id == 0) return;
 
-            if (App.db.ProductOrder.Any(op => op.ProductId == _product.Id))
+            if (Core.db.ProductOrder.Any(op => op.ProductId == _product.Id))
             {
                 MessageBox.Show("Невозможно удалить товар, так как он присутствует в заказе", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -233,12 +233,12 @@ namespace UP_Adarchenko_Alsha.pages
                     }
                 }
 
-                var existingProduct = App.db.Product.Find(_product.Id);
+                var existingProduct = Core.db.Product.Find(_product.Id);
                 if (existingProduct != null)
                 {
                     existingProduct.IsDeleted = true;
                 }
-                App.db.SaveChanges();
+                Core.db.SaveChanges();
                 Close();
             }
         }

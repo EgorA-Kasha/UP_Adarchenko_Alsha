@@ -27,8 +27,8 @@ namespace UP_Adarchenko_Alsha.pages
             InitializeComponent();
             _currentUser = user;
 
-            StatusCombo.ItemsSource = App.db.Status.ToList();
-            AddressCombo.ItemsSource = App.db.PickupPoint.ToList();
+            StatusCombo.ItemsSource = Core.db.Status.ToList();
+            AddressCombo.ItemsSource = Core.db.PickupPoint.ToList();
 
             if (order != null)
             {
@@ -61,15 +61,15 @@ namespace UP_Adarchenko_Alsha.pages
 
             if (_order.Id == 0)
             {
-                _order.Id = App.db.Order.Any() ? App.db.Order.Max(o => o.Id) + 1 : 1;
+                _order.Id = Core.db.Order.Any() ? Core.db.Order.Max(o => o.Id) + 1 : 1;
                 _order.UserId = _currentUser.Id;
                 _order.Code = new Random().Next(100, 999);
                 _order.IsDeleted = false;
-                App.db.Order.Add(_order);
+                Core.db.Order.Add(_order);
             }
             else
             {
-                var existingOrder = App.db.Order.Find(_order.Id);
+                var existingOrder = Core.db.Order.Find(_order.Id);
                 if (existingOrder != null)
                 {
                     existingOrder.StatusId = _order.StatusId;
@@ -79,7 +79,7 @@ namespace UP_Adarchenko_Alsha.pages
                 }
             }
 
-            App.db.SaveChanges();
+            Core.db.SaveChanges();
             Close();
         }
 
@@ -89,12 +89,12 @@ namespace UP_Adarchenko_Alsha.pages
 
             if (MessageBox.Show("Вы уверены, что хотите удалить заказ?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
-                var existingOrder = App.db.Order.Find(_order.Id);
+                var existingOrder = Core.db.Order.Find(_order.Id);
                 if (existingOrder != null)
                 {
                     existingOrder.IsDeleted = true;
                 }
-                App.db.SaveChanges();
+                Core.db.SaveChanges();
                 Close();
             }
         }

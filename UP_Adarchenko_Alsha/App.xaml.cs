@@ -13,6 +13,5 @@ namespace UP_Adarchenko_Alsha
     /// </summary>
     public partial class App : Application
     {
-        public static Entities db = new Entities();
     }
 }

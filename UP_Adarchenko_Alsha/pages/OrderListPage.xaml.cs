@@ -37,7 +37,7 @@ namespace UP_Adarchenko_Alsha.pages
 
         private void LoadData()
         {
-            OrdersList.ItemsSource = App.db.Order.Where(o => o.IsDeleted ==  false).ToList();
+            OrdersList.ItemsSource = Core.db.Order.Where(o => o.IsDeleted ==  false).ToList();
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.GoBack();

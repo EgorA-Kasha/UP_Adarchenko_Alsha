@@ -31,6 +31,7 @@
             <TextBox x:Name="StockBox"/>
             <TextBlock Text="Действующая скидка (%)"/>
             <TextBox x:Name="DiscountBox"/>
+            <Button Content="Рассчитать" Click="CalculateButton_Click"/>
             <Button Content="Сохранить" Click="SaveButton_Click"/>
             <Button Content="Удалить" Click="DeleteButton_Click"/>
             <Button Content="Назад" Click="BackButton_Click"/>

@@ -65,6 +65,7 @@
     <Compile Include="Category.cs">
       <DependentUpon>ShoesModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Core.cs" />
     <Compile Include="Manufacturer.cs">
       <DependentUpon>ShoesModel.tt</DependentUpon>
     </Compile>

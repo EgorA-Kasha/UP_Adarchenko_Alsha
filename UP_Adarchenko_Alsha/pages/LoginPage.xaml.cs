@@ -27,7 +27,7 @@ namespace UP_Adarchenko_Alsha.pages
 
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
-            var user = App.db.User.FirstOrDefault(u => u.Login == LoginBox.Text && u.Password == PasswordBox.Password);
+            var user = Core.db.User.FirstOrDefault(u => u.Login == LoginBox.Text && u.Password == PasswordBox.Password);
             if (user != null)
             {
                 NavigationService.Navigate(new ProductListPage(user));

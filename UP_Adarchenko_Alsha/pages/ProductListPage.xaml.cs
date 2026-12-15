@@ -36,7 +36,7 @@ namespace UP_Adarchenko_Alsha.pages
                     FilterPanel.Visibility = Visibility.Visible;
                     OrdersButton.Visibility = Visibility.Visible;
 
-                    var suppliers = App.db.Supplier.ToList();
+                    var suppliers = Core.db.Supplier.ToList();
                     suppliers.Insert(0, new Supplier { Id = -1, Name = "Все поставщики" });
                     FilterCombo.ItemsSource = suppliers;
                     FilterCombo.DisplayMemberPath = "Name";
@@ -57,7 +57,7 @@ namespace UP_Adarchenko_Alsha.pages
 
         private void LoadData()
         {
-            _allProducts = App.db.Product.Where(p => p.IsDeleted == false || p.IsDeleted == null).ToList();
+            _allProducts = Core.db.Product.Where(p => p.IsDeleted == false || p.IsDeleted == null).ToList();
             ApplyFilters();
         }
 
