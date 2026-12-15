@@ -13,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
+using WSUniversalLib;
 
 namespace UP_Adarchenko_Alsha.pages
 {
@@ -53,6 +54,45 @@ namespace UP_Adarchenko_Alsha.pages
             {
                 _product = new Product();
                 ProductImage.Source = _product.ImagePath;
+            }
+        }
+
+        private void CalculateButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (CategoryCombo.SelectedItem == null || SupplierCombo.SelectedItem == null)
+            {
+                MessageBox.Show("Выберите категорию и поставщика для расчета", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (!int.TryParse(StockBox.Text, out int inStock) || inStock <= 0)
+            {
+                MessageBox.Show("Некорректное количество на складе. Значение должно быть положительным целым числом", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (!decimal.TryParse(PriceBox.Text, out decimal price) || price <= 0)
+            {
+                MessageBox.Show("Некорректная цена. Значение должно быть положительным числом", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (!int.TryParse(DiscountBox.Text, out int discount) || discount < 0 || discount >= 100)
+            {
+                MessageBox.Show("Некорректная скидка. Значение должно быть от 0 до 99", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            Calculation calc = new Calculation();
+            int result = calc.GetQuantityForOrder((int)CategoryCombo.SelectedValue, (int)SupplierCombo.SelectedValue, inStock, price, discount);
+
+            if (result == -1)
+            {
+                MessageBox.Show("Ошибка расчета: проверьте выбранные категорию, поставщика и введенные значения", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                MessageBox.Show($"Итоговое количество условных единиц: {result}", "Результат расчета", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 

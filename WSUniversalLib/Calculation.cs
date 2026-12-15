@@ -4,9 +4,9 @@ using System.Text;
 
 namespace WSUniversalLib
 {
-    internal class Calculation
+    public class Calculation
     {
-        public int GetQuantityForOrder(int categoryId, int supplierId, int inStock, float price, float discount)
+        public int GetQuantityForOrder(int categoryId, int supplierId, int inStock, decimal price, decimal discount)
         {
             if (categoryId < 1 || categoryId > 3)
                 return -1;
@@ -17,22 +17,22 @@ namespace WSUniversalLib
             if (inStock <= 0 || price <= 0 || discount < 0 || discount >= 100)
                 return -1;
 
-            double categoryCoef;
+            decimal categoryCoef;
             if (categoryId == 1)
-                categoryCoef = 1.15;
+                categoryCoef = 1.15m;
             else if (categoryId == 2)
-                categoryCoef = 1.4;
+                categoryCoef = 1.4m;
             else
-                categoryCoef = 2.05;
+                categoryCoef = 2.05m;
 
-            double supplierLoss;
+            decimal supplierLoss;
             if (supplierId == 1)
-                supplierLoss = 0.003;
+                supplierLoss = 0.003m;
             else
-                supplierLoss = 0.0012;
+                supplierLoss = 0.0012m;
 
-            double baseVolume = inStock * (price * (1.0 - discount / 100.0)) * categoryCoef;
-            double totalVolume = baseVolume / (1.0 - supplierLoss);
+            decimal baseVolume = inStock * ((decimal)price * (1m - (decimal)discount / 100m)) * categoryCoef;
+            decimal totalVolume = baseVolume / (1m - supplierLoss);
 
             return (int)Math.Ceiling(totalVolume);
         }
