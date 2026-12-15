@@ -4,6 +4,8 @@
 #include <sstream>
 #include <cstdio>
 
+using namespace std;
+
 const wchar_t* LOG_PATH = L"C:\\Users\\234824\\source\\repos\\ServiceFile.log";
 const wchar_t* TARGET_PROCESS = L"notepad.exe";
 
@@ -12,16 +14,9 @@ SERVICE_STATUS_HANDLE g_StatusHandle = nullptr;
 HANDLE g_hStopEvent = nullptr;
 volatile LONG g_nCount = 0;
 
-void WriteLog(const std::wstring& message)
+void WriteLog(const wstring& message)
 {
-    HANDLE hFile = CreateFileW(
-        LOG_PATH,
-        FILE_APPEND_DATA,
-        FILE_SHARE_READ,
-        nullptr,
-        OPEN_ALWAYS,
-        FILE_ATTRIBUTE_NORMAL,
-        nullptr);
+    HANDLE hFile = CreateFileW(LOG_PATH, FILE_APPEND_DATA, FILE_SHARE_READ, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
 
     if (hFile == INVALID_HANDLE_VALUE)
         return;
@@ -34,10 +29,10 @@ void WriteLog(const std::wstring& message)
         st.wYear, st.wMonth, st.wDay,
         st.wHour, st.wMinute, st.wSecond);
 
-    std::wstring line = std::wstring(timeBuf) + message + L"\r\n";
+    wstring line = wstring(timeBuf) + message + L"\r\n";
 
     int sizeNeeded = WideCharToMultiByte(CP_UTF8, 0, line.c_str(), (int)line.size(), nullptr, 0, nullptr, nullptr);
-    std::string utf8(sizeNeeded, 0);
+    string utf8(sizeNeeded, 0);
     WideCharToMultiByte(CP_UTF8, 0, line.c_str(), (int)line.size(), &utf8[0], sizeNeeded, nullptr, nullptr);
 
     DWORD written = 0;
@@ -136,26 +131,26 @@ void WINAPI ServiceMain(DWORD argc, LPWSTR* argv)
         if (currentRunning && !wasRunning)
         {
             if (everExited)
-                WriteLog(std::wstring(L"Процесс ") + TARGET_PROCESS + L": перезапущено");
+                WriteLog(wstring(L"Процесс ") + TARGET_PROCESS + L": перезапущено");
             else
-                WriteLog(std::wstring(L"Процесс ") + TARGET_PROCESS + L": запущено");
+                WriteLog(wstring(L"Процесс ") + TARGET_PROCESS + L": запущено");
 
             wasRunning = true;
             everExited = false;
         }
         else if (!currentRunning && wasRunning)
         {
-            WriteLog(std::wstring(L"Процесс ") + TARGET_PROCESS + L": не запущено");
+            WriteLog(wstring(L"Процесс ") + TARGET_PROCESS + L": не запущено");
             wasRunning = false;
             everExited = true;
         }
         else if (!currentRunning && !wasRunning && !everExited)
         {
-            WriteLog(std::wstring(L"Процесс ") + TARGET_PROCESS + L": не запущено");
+            WriteLog(wstring(L"Процесс ") + TARGET_PROCESS + L": не запущено");
         }
 
         LONG count = InterlockedIncrement(&g_nCount);
-        std::wstringstream ss;
+        wstringstream ss;
         ss << L"nCount = " << count;
         WriteLog(ss.str());
 
@@ -188,7 +183,7 @@ int wmain(int argc, wchar_t* argv[])
         DWORD err = GetLastError();
         if (err != ERROR_FAILED_SERVICE_CONTROLLER_CONNECT)
         {
-            std::wstringstream ss;
+            wstringstream ss;
             ss << L"Ошибка запуска диспетчера служб. Код ошибки: " << err;
             WriteLog(ss.str());
         }
